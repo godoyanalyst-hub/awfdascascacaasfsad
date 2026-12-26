@@ -1,4 +1,4 @@
-import { Service, CaseStudy, MethodStep, Testimonial } from './types';
+import { Service, CaseStudy, MethodStep } from './types';
 
 export const SERVICES: Service[] = [
   {
@@ -119,7 +119,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: '2025',
     description: 'Coordinación y prensa de Encuentro Smart, evento de educación en inversión inmobiliaria más importante del país.',
     challenge: 'Construir autoridad y liderazgo de opinión para marca y su CEO, como uno de los gestores de inversión inmobiliaria más relevantes en Chile, a través de una estrategia global de PR & Earned Media, colaborando en el desarrollo de podcast y evento Encuentro Inmobiliario, articulando y vinculando a líderes del sector y media partners.',
-    solution: 'Plan de free publicity y gestión de entrevistas en medios nacionales. Vínculo con referentes legales, inmobiliarios, del mundo de la arquitectura, academia, diseño e inversiones, que se sumaron a la iniciativa., amplificando alcance y reputación de marca.',
+    solution: 'Plan de free publicity y gestión de entrevistas en medios nacionales. Vínculo con referentes legales, inmobiliarios, del mundo de la arquitectura, academia, diseño e inversiones, que se sumaron a la iniciativa, amplificando alcance y reputación de marca.',
     result: 'Resultado: Más de $2 millones ahorrados en free publicity, con presencia en vitrinas tier 1, 2 y 3, con más de 10 rostros claves y repercusiones como embajadores espontáneos de marca en LinkedIN e IG.',
     stats: {
       label: 'Impacto Comprobado',
@@ -209,29 +209,49 @@ export const METHOD_STEPS: MethodStep[] = [
   }
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
+export const TESTIMONIALS = [
   {
-    id: 'test-1',
-    author: 'Ignacio Larraín',
-    position: 'Director General',
-    company: 'LogiTech S.A.',
-    text: 'Socio estratégico fundamental para nuestra ronda de financiamiento global. El posicionamiento orgánico que diseñaron nos dio la confianza técnica que exigían los fondos globales americanos.',
-    rating: 5
+    id: 1,
+    name: 'René Larraín',
+    position: 'Gerente Regional de Ventas Chile Perú Brasil',
+    text: [
+      'Tuve la oportunidad de trabajar con Paulina durante mi trabajo en Nestlé Purina Petcare Chile cuando estaba a cargo del Marketing en esta área de negocios; Paulina nos daba servicios de comunicación y desarrollo de campañas de mercadeo y relaciones públicas, integrando nuestras operaciones con los diferentes medios y organismos claves para lanzar una campaña y/o marca en el mercado chileno.',
+      'Me llevo una muy grata experiencia y recuerdo de su trabajo, siempre muy profesional, totalmente al servicio del Cliente, algo difícil de encontrar en Chile, y con una excelente disposición a la búsqueda de nuevas ideas y nuevas posibilidades de desarrollo; mente abierta, rápida de ejecución y resistente a la presión, siempre con una grata sonrisa y un excelente trato, ideal para trabajar en equipo.'
+    ],
   },
   {
-    id: 'test-2',
-    author: 'Daniela Alcaide',
-    position: 'VP de Asuntos Públicos',
-    company: 'HyperStore LatAm',
-    text: 'Su velocidad de reacción en el War Room durante la crisis de filtración de datos fue brillante. Lograron evitar un linchamiento mediático coordinando perfectamente a voceros y legal.',
-    rating: 5
+    id: 2,
+    name: 'Carolina Guzmán',
+    position: 'Psicóloga Organizacional | Ex Gerente de Personas | Headhunter',
+    text: [
+      'He tenido la oportunidad de conocer el trabajo de Paulina Vega y la recomiendo con mucha confianza.',
+      'Paulina tiene una gran capacidad para mirar estratégicamente la comunicación, entender rápido lo que una organización necesita transmitir y ayudar a convertir esas ideas en mensajes claros, consistentes y bien enfocados.',
+      'Destaco especialmente su criterio, su experiencia en comunicaciones y gestión de prensa, y la forma en que acompaña los procesos: con profesionalismo, cercanía y mucho cuidado por los detalles. Se nota que entiende tanto el contenido como el contexto, algo fundamental cuando se trata de comunicar bien, posicionar una marca o relacionarse con distintos públicos.',
+      'Creo que Paulina es una excelente aliada para empresas, organizaciones o profesionales que quieran fortalecer su comunicación, ordenar su relato, ganar visibilidad y transmitir con mayor claridad el valor de lo que hacen.'
+    ],
   },
   {
-    id: 'test-3',
-    author: 'Mauricio Valencia',
-    position: 'Managing Partner',
-    company: 'Aura Capital',
-    text: 'Mejora de reputación en su máximo esplendor. No solo lograron desbancar campañas sucias e infundadas en internet, sino posicionaron de forma definitiva nuestra seriedad financiera en buscadores.',
-    rating: 5
+    id: 3,
+    name: 'Enrique Infante',
+    position: 'Ex Director de la Fundación Educacional Pudahuel',
+    text: [
+      'Tuve la oportunidad de trabajar con Paulina, dónde me ayudó en lo comunicacional, a levantar un proyecto.',
+      'La verdad es que su profesionalismo, visión estratégica y vinculación con los medios, fueron claves para lograr posicionar nuestra idea, que finalmente fue un éxito y logró los objetivos que nos habíamos propuesto desde el inicio.'
+    ],
   }
 ];
+
+export const CLIENTS = [
+  'DIRECTV', 'NUAM', 'Inmobiliaria Manquehue', 'Saint George', 'Capital Inteligente', 'Melo & Asociados',
+  'Andrés Pardo Consultores', 'Fundación Educacional Pudahuel', 'Preuniversitario Portezuelo', 'Inmobiliaria VIVA',
+  'Orca Business Consulting', 'AppWorki', 'Federación Médica de Chile', 'Academia 360 de Prevención Criminal',
+  'Inteliventa', 'InnovAgile Group', 'Leqtus', 'Inmobiliaria del Real', 'Inmobiliaria Lo Campino',
+  'Festival Interescolar de Artes Artmeet', 'Vegus', 'Piedra Roja', 'Hub APTA'
+];
+
+export const MEDIA = [
+  'Diario Financiero', 'Radio La Clave', 'El Mercurio', 'La Tercera',
+  'T13 Radio', 'MEGA', 'El Diario Inmobiliario'
+];
+
+export const EMAIL = 'paulina.mejoracomunicaciones@gmail.com';

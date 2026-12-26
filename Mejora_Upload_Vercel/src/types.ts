@@ -30,12 +30,3 @@ export interface MethodStep {
   details: string[];
   duration: string;
 }
-
-export interface Testimonial {
-  id: string;
-  author: string;
-  position: string;
-  company: string;
-  text: string;
-  rating: number;
-}
