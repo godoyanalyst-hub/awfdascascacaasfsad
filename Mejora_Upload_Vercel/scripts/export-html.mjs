@@ -13,8 +13,8 @@ if (!index) throw new Error('No se generó index.html');
 
 // El plugin incrusta los módulos y las fuentes. Las fotos en public conservan
 // sus rutas estables y se incluyen también en la versión para abrir sin servidor.
-const mime = { '.svg': 'svg+xml', '.webp': 'webp', '.avif': 'avif', '.jpg': 'jpeg', '.jpeg': 'jpeg' };
-const assets = /(?<=["'(])\.?\/(mejora\.svg|imagenes\/[\w-]+\.(?:avif|webp|jpe?g))(?=["')])/g;
+const mime = { '.png': 'png', '.svg': 'svg+xml', '.webp': 'webp', '.avif': 'avif', '.jpg': 'jpeg', '.jpeg': 'jpeg' };
+const assets = /(?<=["'(])\.?\/(mejora\.svg|imagenes\/[\w-]+\.(?:avif|webp|jpe?g|png|svg))(?=["')])/g;
 // La copia local ya lleva estos recursos integrados. Evita duplicarlos en la cabecera.
 const html = index.source.replace(/<link rel="preload"[^>]*>/g, '').replace(assets, (_, file) => {
   const bytes = readFileSync('public/' + file);

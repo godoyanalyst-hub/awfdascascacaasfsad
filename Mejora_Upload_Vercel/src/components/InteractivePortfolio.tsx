@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CASE_STUDIES } from '../data';
+import { SUCCESS_CASES as cases } from '../data';
 import type { CaseStudy } from '../types';
 import Pager, { usePaging } from './Pager';
 
@@ -12,15 +12,14 @@ const editorial: Record<string, { file: string; large?: string; alt: string; acc
   'cs-more-projects': { file: '/imagenes/santiago.jpg', alt: 'Vista de Santiago y los Andes', accent: 'proyectos confidenciales' }
 };
 
-const cases = CASE_STUDIES.filter(item => item.id !== 'cs-more-projects');
 const area = (item: CaseStudy) => item.client.replace('Cliente área: ', '');
 
-function CasePhoto({ study, active = true, detail = false }: { study: CaseStudy; active?: boolean; detail?: boolean }) {
+export function CasePhoto({ study, active = true, eager = false }: { study: CaseStudy; active?: boolean; eager?: boolean }) {
   const photo = editorial[study.id];
   return (
     <picture className="case-photo" data-photo={study.id} aria-hidden={!active}>
       {photo.large && <source media="(min-width: 721px)" type="image/avif" srcSet={photo.large} />}
-      <img src={photo.file} alt={photo.alt} draggable={false} decoding="async" loading={detail ? 'eager' : 'lazy'}
+      <img src={photo.file} alt={photo.alt} draggable={false} decoding="async" loading={eager ? 'eager' : 'lazy'}
         fetchPriority={active ? 'auto' : 'low'} />
     </picture>
   );
@@ -40,7 +39,7 @@ export function CaseDetail({ study }: { study: CaseStudy }) {
   const [count, unit] = study.stats.value.split(' ');
   return (
     <article className="case-detail" data-case={study.id}>
-      <CasePhoto study={study} detail />
+      <CasePhoto study={study} eager />
       <div className="case-reading">
         <p className="kicker">{area(study)} <span>·</span> {study.year}</p>
         <Title study={study} detail />
