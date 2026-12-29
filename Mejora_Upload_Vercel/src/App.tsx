@@ -3,15 +3,15 @@ import Header from './components/Header';
 import BrandLogo from './components/BrandLogo';
 import Services from './components/Services';
 import DashboardCharts, { Directory } from './components/DashboardCharts';
-import InteractivePortfolio, { CaseDetail } from './components/InteractivePortfolio';
+import MediaStrip from './components/MediaStrip';
+import InteractivePortfolio, { CaseDetail, CasePhoto } from './components/InteractivePortfolio';
 import ContactForm from './components/ContactForm';
 import Testimonials from './components/Testimonials';
 import SiteInfo from './components/SiteInfo';
-import { CASE_STUDIES } from './data';
+import { CASE_STUDIES, SUCCESS_CASES } from './data';
 import originalPhoto from './assets/Fondo2.jpeg';
 
-const featured = CASE_STUDIES[0];
-const publicationCount = featured.stats.value.split(' ')[0];
+const featured = SUCCESS_CASES[0];
 
 function Introduction({ open }: { open: (id: string) => void }) {
   return (
@@ -23,22 +23,24 @@ function Introduction({ open }: { open: (id: string) => void }) {
           <img className="original" src={originalPhoto} width="879" height="980"
             alt="Paulina Vega durante una presentación, con micrófono en mano" fetchPriority="high" />
         </div>
-        <div className="wrap">
+        <div className="wrap hero-copy">
           <div className="byline"><strong>Paulina Vega</strong> <span>Periodista senior · Directora Mejora Comunicaciones</span></div>
           <h1 id="headline">La reputación ya no se construye solo ante las personas<span>.</span></h1>
           <p>También ante los sistemas que organizan la información del mundo.</p>
           <a href="#servicios" className="text-link">Ver servicios</a>
         </div>
+        <MediaStrip />
       </section>
       <section className="wrap featured" aria-labelledby="destacado">
         <article className="featured-story">
-          <img src="/imagenes/satelite.webp" alt="Antena satelital frente a la cordillera" width="1536" height="1024" />
+          <CasePhoto study={featured} />
           <div className="featured-info">
             <h2 className="kicker" id="destacado">Caso destacado <span>·</span> {featured.year}</h2>
-            <h3 id="featured-title">Internet satelital en siete países</h3>
+            <h3 id="featured-title">{featured.title}</h3>
             <p className="featured-impact">
-              Estrategia de prensa orgánica{' '}
-              <span><strong>{publicationCount}</strong> publicaciones en medios</span>
+              {featured.result.split(/(\d+%)/).map((part, i) =>
+                i % 2 ? <strong key={i}>{part}</strong> : part
+              )}
             </p>
           </div>
           <button type="button" aria-haspopup="dialog" aria-describedby="featured-title"

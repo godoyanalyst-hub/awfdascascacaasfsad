@@ -158,6 +158,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   }
 ];
 
+// El archivo agrupa varios años. A igualdad de año se conserva el orden editorial.
+export const SUCCESS_CASES = CASE_STUDIES
+  .filter(study => study.id !== 'cs-more-projects')
+  .sort((a, b) => Number(b.year) - Number(a.year));
+
 export const METHOD_STEPS: MethodStep[] = [
   {
     phase: 'Fase 01',
@@ -249,9 +254,17 @@ export const CLIENTS = [
   'Festival Interescolar de Artes Artmeet', 'Vegus', 'Piedra Roja', 'Hub APTA'
 ];
 
-export const MEDIA = [
-  'Diario Financiero', 'Radio La Clave', 'El Mercurio', 'La Tercera',
-  'T13 Radio', 'MEGA', 'El Diario Inmobiliario'
+// Cabeceras oficiales de los medios. La lista accesible y el directorio usan los mismos nombres.
+export const MEDIA_LOGOS = [
+  { id: 'mercurio', name: 'El Mercurio', file: '/imagenes/el-mercurio.png' },
+  { id: 'df', name: 'Diario Financiero', file: '/imagenes/diario-financiero.svg' },
+  { id: 'tercera', name: 'La Tercera', file: '/imagenes/la-tercera.svg' },
+  { id: 't13', name: 'T13 Radio', file: '/imagenes/t13-radio.svg' },
+  { id: 'mega', name: 'MEGA', file: '/imagenes/mega.svg' },
+  { id: 'clave', name: 'Radio La Clave', file: '/imagenes/radio-la-clave.png' },
+  { id: 'inmobiliario', name: 'El Diario Inmobiliario', file: '/imagenes/el-diario-inmobiliario.png' }
 ];
+
+export const MEDIA = MEDIA_LOGOS.map(medium => medium.name);
 
 export const EMAIL = 'paulina.mejoracomunicaciones@gmail.com';

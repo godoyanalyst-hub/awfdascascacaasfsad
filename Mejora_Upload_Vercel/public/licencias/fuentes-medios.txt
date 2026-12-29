@@ -1,0 +1,27 @@
+Fuentes de las marcas de medios de Mejora Comunicaciones
+
+Cada marca pertenece a su respectivo titular. Las cabeceras se presentan en un solo tono para identificarlas en el sitio. Su aparición no implica patrocinio.
+
+El Mercurio
+https://digital.elmercurio.com/assets/img/logo_mer.png
+
+Diario Financiero
+https://www.df.cl/noticias/imag/v1/logos/logo_main.svg
+
+La Tercera
+https://www.latercera.com/
+Cabecera del sitio, elemento SVG de clase logo-lt-icon.
+
+T13 Radio
+https://www-storage.13.cl/t13/_svg/t13-logos-t13radio-2025.svg
+
+MEGA
+https://www.mega.cl/
+Símbolo de la cabecera, elemento SVG de clase logo-mega-, acompañado por el nombre del canal en texto.
+
+Radio La Clave
+https://radiolaclave.cl/site-media/images/logo-la-clave-me-escucha-300x135.png
+
+El Diario Inmobiliario
+https://edi.cl/
+https://customer-assets-jai6qajn.emergentagent.net/job_203581b9-881f-4419-8dd9-3cc289558c0f/artifacts/vo8iij0l_logo-3-removebg-preview.png
