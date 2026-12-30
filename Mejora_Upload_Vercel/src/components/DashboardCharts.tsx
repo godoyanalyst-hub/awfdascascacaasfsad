@@ -79,7 +79,7 @@ export function Directory({ initialTab, onArchive }: { initialTab: Tab; onArchiv
 
 export default function DashboardCharts({ open }: { open: () => void }) {
   return (
-    <section className="dark impact" id="resultados" aria-labelledby="results-title">
+    <section className="impact" id="resultados" aria-labelledby="results-title">
       <img loading="lazy" className="skyline" src="/imagenes/santiago.jpg" alt="" width="2592" height="1456" />
       <div className="wrap columns">
         <div>

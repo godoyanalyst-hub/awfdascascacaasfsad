@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { SUCCESS_CASES as cases } from '../data';
 import type { CaseStudy } from '../types';
 import Pager, { usePaging } from './Pager';
@@ -35,27 +36,44 @@ function Title({ study, detail = false }: { study: CaseStudy; detail?: boolean }
   );
 }
 
-export function CaseDetail({ study }: { study: CaseStudy }) {
-  const [count, unit] = study.stats.value.split(' ');
+export function CaseDetail({ study, onClose }: { study: CaseStudy; onClose: () => void }) {
+  const [count] = study.stats.value.split(' ');
+  const result = study.result.replace(/^Resultados?: /, '');
+  const saving = result.match(/^Más de \$[\d.,]+ millones /)?.[0];
+  const metric = study.id === 'cs-viva' || study.id === 'cs-directv' || study.id === 'cs-aniversario-colegio';
   return (
     <article className="case-detail" data-case={study.id}>
       <CasePhoto study={study} eager />
-      <div className="case-reading">
-        <p className="kicker">{area(study)} <span>·</span> {study.year}</p>
-        <Title study={study} detail />
-        {study.id === 'cs-more-projects' && <p className="archive-description">{study.description}</p>}
+      <div className="case-reading" tabIndex={-1}>
+        <div className="case-heading-block">
+          <button type="button" className="close-panel case-back" onClick={onClose}>
+            <ArrowLeft aria-hidden="true" /><span>Volver</span>
+          </button>
+          <p className="kicker">
+            {area(study)} <span className="case-year"><span>·</span> {study.year}</span>
+          </p>
+          <Title study={study} detail />
+          {study.id === 'cs-more-projects' && <p className="archive-description">{study.description}</p>}
+        </div>
         <div className="case-explanation">
           <div>
-            <h3>El Desafío Estratégico</h3>
+            <h3>El desafío estratégico</h3>
             <p>{study.challenge}</p>
           </div>
           <div>
-            <h3>La Solución &amp; Despliegue de Mejora</h3>
+            <h3>La solución &amp; despliegue de Mejora</h3>
             <p>{study.solution}</p>
           </div>
         </div>
         <p className="result">
-          {study.id === 'cs-directv' ? <><em>{count}</em> {unit.toLowerCase()}</> : study.result.replace(/^Resultados?: /, '')}
+          {metric ? (
+            <>
+              <em>{count}</em>{' '}
+              <span>{result.replace(/^más de \d+ /i, '').replace(count + ' ', '')}</span>
+            </>
+          ) : saving ? (
+            <><strong className="result-figure">{saving}</strong>{result.slice(saving.length)}</>
+          ) : result}
         </p>
       </div>
     </article>

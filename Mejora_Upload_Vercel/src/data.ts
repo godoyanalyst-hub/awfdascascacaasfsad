@@ -131,7 +131,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'aniversario',
     title: 'Estrategia 90 años',
     client: 'Cliente área: Colegio de elite',
-    year: '2024',
+    year: '2026',
     description: 'Estrategia 360 para visibilizar atributos icónicos e hitos de establecimiento educacional desde aristas académicas, deportivas, sociales, arquitectónicas, formativas, entre otras.',
     challenge: 'Visibilizar de forma integral los atributos y la trayectoria de la institución en el marco de su 90 aniversario.',
     solution: 'Despliegue de una estrategia 360 abarcando las diversas aristas de la comunidad educativa.',

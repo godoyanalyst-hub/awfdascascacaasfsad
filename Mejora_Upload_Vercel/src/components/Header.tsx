@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEventHandler } from 'react';
-import { ChevronLeft, Menu, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Menu, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
 const sections = [
@@ -13,7 +13,7 @@ interface HeaderProps {
 }
 
 export default function Header({ onClose, active, onNavigate }: HeaderProps) {
-  const panel = Boolean(onClose);
+  const panel = Boolean(onNavigate);
   const [menuState, setMenuState] = useState<'closed' | 'open' | 'closing'>('closed');
   const menu = menuState === 'open';
   function hideMenu() {
@@ -83,7 +83,9 @@ export default function Header({ onClose, active, onNavigate }: HeaderProps) {
         <a className="home-link" href="#inicio" aria-label="Mejora Comunicaciones, inicio" onClick={navigate}>
           <BrandLogo />
         </a>
-        <a className="talk" href="#contacto" onClick={navigate}>Conversemos</a>
+        <a className="talk" href="#contacto" onClick={navigate}>
+          Conversemos <ArrowUpRight aria-hidden="true" />
+        </a>
         <button ref={toggle} className="mobile-toggle" aria-label={menu ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={menu} aria-controls={panel ? 'panel-menu' : 'menu'} onClick={() => menu ? hideMenu() : setMenuState('open')}>
           {menu ? <X /> : <Menu />}
@@ -101,7 +103,7 @@ export default function Header({ onClose, active, onNavigate }: HeaderProps) {
           ))}
         </nav>
         {onClose && <button type="button" className="close-panel" aria-label="Volver" onClick={onClose}>
-          <ChevronLeft aria-hidden="true" /><span>Volver</span>
+          <ArrowLeft aria-hidden="true" /><span>Volver</span>
         </button>}
       </div>
     </header>

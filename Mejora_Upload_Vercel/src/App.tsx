@@ -31,16 +31,16 @@ function Introduction({ open }: { open: (id: string) => void }) {
         </div>
         <MediaStrip />
       </section>
-      <section className="wrap featured" aria-labelledby="destacado">
-        <article className="featured-story">
+      <section className="wrap featured" aria-labelledby="featured-label">
+        <article className="featured-story" id="destacado">
           <CasePhoto study={featured} />
           <div className="featured-info">
-            <h2 className="kicker" id="destacado">Caso destacado <span>·</span> {featured.year}</h2>
+            <h2 className="kicker" id="featured-label">Caso destacado <span>·</span> {featured.year}</h2>
             <h3 id="featured-title">{featured.title}</h3>
             <p className="featured-impact">
-              {featured.result.split(/(\d+%)/).map((part, i) =>
-                i % 2 ? <strong key={i}>{part}</strong> : part
-              )}
+              {featured.id === 'cs-aniversario-colegio'
+                ? <><strong>{featured.stats.value.split(' ')[0]}</strong> publicaciones en el primer trimestre</>
+                : featured.result}
             </p>
           </div>
           <button type="button" aria-haspopup="dialog" aria-describedby="featured-title"
@@ -86,7 +86,7 @@ function Panel({ id, close, navigate, open }: {
     const height = window.innerHeight;
     window.scrollTo({ top: pageY, behavior: 'instant' });
     dialog.showModal();
-    dialog.querySelector<HTMLButtonElement>('.close-panel')?.focus({ preventScroll: true });
+    dialog.querySelector<HTMLElement>('.case-reading, .masthead .close-panel')?.focus({ preventScroll: true });
     dialog.scrollTop = history.state?.scrollTop ?? 0;
     return () => {
       exit.current?.cancel();
@@ -115,10 +115,10 @@ function Panel({ id, close, navigate, open }: {
   return (
     <dialog className="panel" ref={ref} aria-labelledby="panel-title"
       onCancel={event => { event.preventDefault(); dismiss(); }}>
-      <Header onClose={dismiss} active={directory || id === 'cs-more-projects' ? 'resultados' : study ? 'casos' : ''} onNavigate={navigate} />
-      <div className={'panel-body' + (study ? ' dark' : '')}>
+      <Header onClose={study ? undefined : dismiss} active={directory || id === 'cs-more-projects' ? 'resultados' : study ? 'casos' : ''} onNavigate={navigate} />
+      <div className="panel-body">
         {study ? (
-          <CaseDetail study={study} />
+          <CaseDetail study={study} onClose={dismiss} />
         ) : directory ? (
           <Directory initialTab={id} onArchive={clientPage => {
             history.replaceState({ ...history.state, clientPage, scrollTop: ref.current?.scrollTop }, '');
@@ -272,7 +272,7 @@ export default function App() {
         <DashboardCharts open={() => open('clientes')} />
         <Testimonials />
       </main>
-      <section className="dark watermark contact" id="contacto" aria-labelledby="contact-title">
+      <section className="contact" id="contacto" aria-labelledby="contact-title">
         <div className="wrap">
           <ContactForm interest={interest} setInterest={setInterest} />
           <footer>

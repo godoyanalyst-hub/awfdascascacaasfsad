@@ -1,14 +1,21 @@
 import { useState } from 'react';
 import useDisclosureMotion from './useDisclosureMotion';
-import { Plus } from 'lucide-react';
+import { Mic, Newspaper, Plus, Search, ShieldCheck, Sparkle, type LucideIcon } from 'lucide-react';
 import { SERVICES } from '../data';
+
+const icons: Record<string, LucideIcon> = {
+  'pr-prensa': Newspaper,
+  'estrategia-digital': Search,
+  'gestion-crisis': ShieldCheck,
+  'media-training': Mic,
+};
 
 export default function Services({ select }: { select: (value: string) => void }) {
   const [active, setActive] = useState('');
   const { section, resize } = useDisclosureMotion('.columns, .service h3, .service-detail');
 
   return (
-    <section ref={section} className="services watermark" id="servicios" aria-labelledby="services-title">
+    <section ref={section} className="services" id="servicios" aria-labelledby="services-title">
       <div className="wrap columns">
         <div className="services-intro">
           <h2 id="services-title" className="display">Aporte para<br /> potenciar <em>tu Valor</em></h2>
@@ -17,6 +24,7 @@ export default function Services({ select }: { select: (value: string) => void }
         <div className="service-list">
           {SERVICES.map(service => {
             const expanded = service.id === active;
+            const Icon = icons[service.id];
             return (
               <article className="service" key={service.id}>
                 <h3>
@@ -25,7 +33,14 @@ export default function Services({ select }: { select: (value: string) => void }
                       () => setActive(expanded ? '' : service.id),
                       expanded ? null : event.currentTarget.closest('article'),
                     )}>
-                    <span>{service.title}</span><Plus />
+                    {Icon && (
+                      <span className="service-icon" aria-hidden="true">
+                        <Icon />
+                        {Icon === Search && <Sparkle className="search-spark" />}
+                      </span>
+                    )}
+                    <span>{service.title}</span>
+                    <Plus className="service-toggle" aria-hidden="true" />
                   </button>
                 </h3>
                 <div className="service-detail" id={service.id} inert={!expanded}>
