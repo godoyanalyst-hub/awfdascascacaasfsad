@@ -4,6 +4,15 @@ import { EMAIL, SERVICES } from '../data';
 
 const preview = import.meta.env.MODE === 'demo';
 
+// La lista nativa y el envío conservan el nombre completo de cada servicio.
+const compactInterest: Record<string, string> = {
+  'pr-prensa': 'Prensa y RR. PP.',
+  'estrategia-digital': 'SEO, GEO e IA',
+  'gestion-crisis': 'Gestión de crisis',
+  'media-training': 'Media Training',
+  otros: 'Otra consulta',
+};
+
 const options = [
   ...SERVICES.map(service => ({
     id: service.id,
@@ -38,15 +47,16 @@ function DirectContact() {
     <div className="contact-info">
       <div className="contact-intro">
         <h2 id="contact-title" className="display">Conversemos. <em>Agenda una reunión.</em></h2>
-        <p>Podemos definir tu hoja de ruta y detectar oportunidades de posicionamiento, visibilidad y protección reputacional.</p>
       </div>
       <div className="direct">
-        <h3 className="kicker">Contacto Directo</h3>
-        <button className="copy" type="button" onClick={copyEmail}>
+        <h3 className="kicker">Contacto directo</h3>
+        <a href={'mailto:' + EMAIL}>
           <span ref={address}>{EMAIL.split('@')[0]}<wbr />@{EMAIL.split('@')[1]}</span>
+        </a>
+        <button className="copy" type="button" onClick={copyEmail} aria-label="Copiar correo electrónico" title="Copiar correo electrónico">
           {copy === 'copied' ? <Check /> : <Copy />}
-          <small role="status">{copy === 'copied' ? '¡Copiado!' : copy === 'manual' ? 'Copia el correo seleccionado' : 'Haz clic para copiar'}</small>
         </button>
+        <small role="status">{copy === 'copied' ? '¡Copiado!' : copy === 'manual' ? 'Copia el correo seleccionado' : ''}</small>
       </div>
     </div>
   );
@@ -128,35 +138,42 @@ export default function ContactForm({ interest, setInterest }: Props) {
         <form onSubmit={submit} noValidate aria-busy={sending}>
           <fieldset disabled={sending}>
             <div className="name-row">
-              <label htmlFor="name">Tu Nombre Completo
-                <input {...validation('name')} type="text" autoComplete="name" />
+              <label htmlFor="name">
+                <input {...validation('name')} type="text" placeholder=" " autoComplete="name" />
+                <span className="field-title">Nombre completo</span>
                 {errors.name && <small id="name-error" role="alert">{errors.name}</small>}
               </label>
-              <label htmlFor="company">Empresa (Opcional)
-                <input type="text" name="company" id="company" autoComplete="organization" />
+              <label htmlFor="company">
+                <input type="text" name="company" id="company" placeholder=" " autoComplete="organization" />
+                <span className="field-title">Empresa (opcional)</span>
               </label>
             </div>
-            <label htmlFor="email">Correo Electrónico
-              <input {...validation('email')} type="email" autoComplete="email" />
+            <label htmlFor="email">
+              <input {...validation('email')} type="email" placeholder=" " autoComplete="email" />
+              <span className="field-title">Correo electrónico</span>
               {errors.email && <small id="email-error" role="alert">{errors.email}</small>}
             </label>
-            <label htmlFor="interest">Área de Interés Principal
+            <label htmlFor="interest">Área de interés
               <span className="service-select">
-                <span className="selection" aria-hidden="true">{options.find(option => option.id === interest)?.label}</span>
+                <span className="selection" aria-hidden="true">
+                  <span>{options.find(option => option.id === interest)?.label}</span>
+                  <span className="compact">{compactInterest[interest]}</span>
+                </span>
                 <select id="interest" value={interest} name="interest" onChange={e => setInterest(e.target.value)}>
                   {options.map(option => <option value={option.id} key={option.id}>{option.label}</option>)}
                 </select>
                 <ChevronDown />
               </span>
             </label>
-            <label htmlFor="message">Describe tu proyecto o requerimiento actual...
-              <textarea {...validation('message')} rows={4} />
+            <label htmlFor="message">
+              <textarea {...validation('message')} rows={3} placeholder=" " />
+              <span className="field-title">Describe tu proyecto<span className="long-prompt"> o requerimiento actual</span>...</span>
               {errors.message && <small id="message-error" role="alert">{errors.message}</small>}
             </label>
           </fieldset>
           {status === 'error' && <p role="alert" className="send-error">Hubo un error al enviar el mensaje. Por favor, intenta de nuevo o <a href={'mailto:' + EMAIL}>escríbenos directamente al correo</a>.</p>}
           <button type="submit" className="submit" disabled={sending}>
-            {sending ? 'Enviando...' : 'Solicitar Evaluación Estratégica'}
+            {sending ? 'Enviando...' : 'Solicitar evaluación estratégica'}
           </button>
         </form>
       )}
